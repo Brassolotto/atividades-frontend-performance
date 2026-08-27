@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prática 3 - Conversor de Moedas com API</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Conversor de Moedas</h1>
+      <p class="subtitle">Conversão em tempo real usando a Frankfurter API</p>
+    </header>
+
+    <main class="main-content">
+      <div class="form-container">
+        <h2>Converter Moeda</h2>
+
+        <form id="converter-form">
+          <!-- Valor a converter -->
+          <div class="form-group">
+            <label for="amount">Valor:</label>
+            <input
+              type="number"
+              id="amount"
+              placeholder="Ex: 100"
+              min="0"
+              step="0.01"
+              required
+            >
+          </div>
+
+          <!-- Moeda de origem -->
+          <div class="form-group">
+            <label for="from-currency">De (Moeda Origem):</label>
+            <select id="from-currency" required>
+              <option value="">Selecione uma moeda...</option>
+              <option value="BRL">BRL - Real Brasileiro</option>
+              <option value="USD">USD - Dólar Americano</option>
+              <option value="EUR">EUR - Euro</option>
+              <option value="GBP">GBP - Libra Esterlina</option>
+              <option value="JPY">JPY - Iene Japonês</option>
+              <option value="CAD">CAD - Dólar Canadense</option>
+              <option value="AUD">AUD - Dólar Australiano</option>
+            </select>
+          </div>
+
+          <!-- Moeda de destino -->
+          <div class="form-group">
+            <label for="to-currency">Para (Moeda Destino):</label>
+            <select id="to-currency" required>
+              <option value="">Selecione uma moeda...</option>
+              <option value="BRL">BRL - Real Brasileiro</option>
+              <option value="USD">USD - Dólar Americano</option>
+              <option value="EUR">EUR - Euro</option>
+              <option value="GBP">GBP - Libra Esterlina</option>
+              <option value="JPY">JPY - Iene Japonês</option>
+              <option value="CAD">CAD - Dólar Canadense</option>
+              <option value="AUD">AUD - Dólar Australiano</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn-convert">Converter</button>
+        </form>
+
+        <!-- Área de erro -->
+        <div id="error-box" class="error-box hidden">
+          <span class="error-icon">⚠️</span>
+          <div class="error-content">
+            <p id="error-message"></p>
+          </div>
+          <button type="button" class="error-close" aria-label="Fechar erro">✕</button>
+        </div>
+      </div>
+
+      <!-- Resultado da conversão -->
+      <div id="result-container" class="result-container hidden">
+        <div class="result-box">
+          <div class="result-header">
+            <h2>Resultado</h2>
+            <button type="button" class="btn-close" id="close-result" aria-label="Fechar resultado">✕</button>
+          </div>
+
+          <!-- Status de carregamento -->
+          <div id="loading-state" class="loading-state">
+            <div class="spinner"></div>
+            <p>Consultando taxa de câmbio...</p>
+          </div>
+
+          <!-- Resultado bem-sucedido -->
+          <div id="success-state" class="success-state hidden">
+            <div class="conversion-display">
+              <div class="amount-display">
+                <span class="amount-value" id="from-amount">0.00</span>
+                <span class="currency-code" id="from-currency-display">USD</span>
+              </div>
+
+              <div class="conversion-arrow">→</div>
+
+              <div class="amount-display">
+                <span class="amount-value" id="to-amount">0.00</span>
+                <span class="currency-code" id="to-currency-display">BRL</span>
+              </div>
+            </div>
+
+            <div class="exchange-info">
+              <p>
+                <strong>Taxa de câmbio:</strong> 1 <span id="exchange-rate-from">USD</span> =
+                <span id="exchange-rate-value">0.00</span> <span id="exchange-rate-to">BRL</span>
+              </p>
+              <p>
+                <small>Atualizado em: <span id="update-date">--:--</span></small>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Info box -->
+    <section class="info-section">
+      <h2>ℹ️ Sobre esta prática</h2>
+      <p>
+        Este conversor utiliza a <strong>Frankfurter API</strong>, uma API gratuita de taxas de câmbio
+        sem necessidade de chave de API. Consulte a documentação em:
+        <a href="https://www.frankfurter.app/" target="_blank" rel="noopener noreferrer">
+          frankfurter.app
+        </a>
+      </p>
+      <p style="margin-top: 12px;">
+        <strong>Por que Frankfurter API?</strong> ExchangeRatesAPI exige plano pago para conversões.
+        Frankfurter é mais acessível para fins educacionais.
+      </p>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
