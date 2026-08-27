@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prática 1 - Otimização de Imagens e Lazy Loading</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Prática 1: Otimização de Imagens e Lazy Loading</h1>
+      <p class="subtitle">Comparação entre lazy loading nativo vs. programático com IntersectionObserver</p>
+    </header>
+
+    <section class="info-box">
+      <h2>📊 Sobre esta prática</h2>
+      <p>
+        Abra o <strong>DevTools → Network</strong> para ver o carregamento das imagens:
+      </p>
+      <ul>
+        <li><strong>Imagens 1, 3, 5:</strong> Lazy loading nativo (atributo <code>loading="lazy"</code>)</li>
+        <li><strong>Imagens 2, 4:</strong> Lazy loading programático (IntersectionObserver com fade-in)</li>
+      </ul>
+    </section>
+
+    <main class="gallery">
+      <!-- Imagem 1: Native lazy loading -->
+      <figure class="gallery-item">
+        <img
+          src="otimizadas/landscape-1.webp"
+          alt="Paisagem montanhosa com neve ao entardecer"
+          title="Paisagem 1"
+          loading="lazy"
+        >
+        <figcaption>1. Paisagem Montanhosa (Native lazy loading)</figcaption>
+      </figure>
+
+      <!-- Imagem 2: Intersection Observer lazy loading -->
+      <figure class="gallery-item">
+        <img
+          class="lazy-load"
+          data-src="otimizadas/landscape-2.webp"
+          alt="Floresta densa com riacho cristalino"
+          title="Paisagem 2"
+          src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 900'%3E%3Crect fill='%23f0f0f0' width='1200' height='900'/%3E%3Ctext x='50%25' y='50%25' font-size='24' fill='%23999' text-anchor='middle' dominant-baseline='middle'%3ECarregando...%3C/text%3E%3C/svg%3E"
+        >
+        <figcaption>2. Floresta com Riacho (Intersection Observer)</figcaption>
+      </figure>
+
+      <!-- Imagem 3: Native lazy loading -->
+      <figure class="gallery-item">
+        <img
+          src="otimizadas/landscape-3.webp"
+          alt="Lago calmo refletindo o céu azul com árvores ao fundo"
+          title="Paisagem 3"
+          loading="lazy"
+        >
+        <figcaption>3. Lago Tranquilo (Native lazy loading)</figcaption>
+      </figure>
+
+      <!-- Imagem 4: Intersection Observer lazy loading -->
+      <figure class="gallery-item">
+        <img
+          class="lazy-load"
+          data-src="otimizadas/landscape-4.webp"
+          alt="Deserto com dunas douradas sob céu estrelado"
+          title="Paisagem 4"
+          src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 900'%3E%3Crect fill='%23f0f0f0' width='1200' height='900'/%3E%3Ctext x='50%25' y='50%25' font-size='24' fill='%23999' text-anchor='middle' dominant-baseline='middle'%3ECarregando...%3C/text%3E%3C/svg%3E"
+        >
+        <figcaption>4. Deserto Noturno (Intersection Observer)</figcaption>
+      </figure>
+
+      <!-- Imagem 5: Native lazy loading -->
+      <figure class="gallery-item">
+        <img
+          src="otimizadas/landscape-5.webp"
+          alt="Praia paradisíaca com areia branca e mar turquesa"
+          title="Paisagem 5"
+          loading="lazy"
+        >
+        <figcaption>5. Praia Paradisíaca (Native lazy loading)</figcaption>
+      </figure>
+    </main>
+
+    <section class="info-box">
+      <h2>📝 Como testar o desempenho</h2>
+      <ol>
+        <li>Abra o DevTools pressionando <kbd>F12</kbd></li>
+        <li>Vá para a aba <strong>Network</strong></li>
+        <li>Recarregue a página (Ctrl+R)</li>
+        <li>Observe o tamanho total transferido e o tempo de carregamento</li>
+        <li>Role a página para baixo e veja quando cada imagem é carregada</li>
+      </ol>
+      <p>
+        <strong>Dica:</strong> Simule uma conexão lenta usando <strong>DevTools → Network → Throttling</strong>
+        para ver o lazy loading em ação.
+      </p>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
