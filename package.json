@@ -1,0 +1,24 @@
+{
+  "name": "atividades-frontend-performance",
+  "version": "1.0.0",
+  "description": "Três mini-projetos de otimização front-end: lazy loading, minificação e consumo de API",
+  "main": "index.js",
+  "scripts": {
+    "build:pratica2": "node pratica-2-minificacao/build.js",
+    "download-images": "node pratica-1-lazy-loading/download-images.js",
+    "optimize-images": "node pratica-1-lazy-loading/optimize-images.js"
+  },
+  "keywords": [
+    "performance",
+    "lazy-loading",
+    "minification",
+    "api"
+  ],
+  "author": "Seu Nome",
+  "license": "MIT",
+  "devDependencies": {
+    "clean-css": "^5.3.2",
+    "sharp": "^0.32.6",
+    "terser": "^5.19.2"
+  }
+}
