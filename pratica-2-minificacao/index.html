@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prática 2 - Minificação de CSS e JavaScript</title>
+  <!-- Referencia apenas os arquivos minificados da pasta dist/ -->
+  <link rel="stylesheet" href="dist/styles.min.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Prática 2: Minificação de CSS e JavaScript</h1>
+      <p>Demonstração de otimização através de minificação e combinação de arquivos</p>
+    </header>
+
+    <div class="info-message">
+      Esta página usa apenas <strong>2 arquivos minificados</strong> (styles.min.css e app.min.js) em vez de 4 arquivos separados de desenvolvimento (2 CSS + 2 JS).
+    </div>
+
+    <section class="content-section">
+      <h2>🎨 Tema e Cores</h2>
+      <p>Clique no botão abaixo para alternar entre os modos claro e escuro. Sua preferência será armazenada no localStorage.</p>
+      <div class="button-group">
+        <button id="theme-toggle">Alternar Tema</button>
+        <button id="bg-toggle">Cor de Fundo Aleatória</button>
+      </div>
+    </section>
+
+    <section class="content-section">
+      <h2>📝 Tamanho da Fonte</h2>
+      <p>Ajuste o tamanho da fonte usando os botões abaixo. Isso demonstra manipulação dinâmica de estilos via JavaScript.</p>
+      <div class="button-group">
+        <div class="font-size-group">
+          <button id="font-decrease">- Diminuir</button>
+          <button id="font-increase">+ Aumentar</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section">
+      <h2>👁️ Mostrar/Ocultar Seção</h2>
+      <p>Clique no botão abaixo para revelar ou ocultar uma seção oculta.</p>
+      <div class="button-group">
+        <button id="toggle-section">Revelar/Ocultar</button>
+      </div>
+    </section>
+
+    <section class="content-section hidden-section" id="hidden-content">
+      <h2>🎉 Conteúdo Oculto</h2>
+      <p>
+        Esta seção estava oculta! Ela foi revelada através da manipulação da classe CSS
+        <code>.visible</code> usando JavaScript. Este é um padrão comum para criar interações
+        dinâmicas sem recarregar a página.
+      </p>
+      <p>
+        A minificação garante que todo esse código interativo seja entregue ao navegador
+        da forma mais compacta possível, economizando largura de banda e melhorando
+        o tempo de carregamento.
+      </p>
+    </section>
+
+    <section class="content-section">
+      <h2>📊 Sobre Minificação</h2>
+      <p>
+        Minificação é o processo de remover caracteres desnecessários do código sem alterar sua funcionalidade.
+        Isso inclui:
+      </p>
+      <ul style="margin-left: 20px; margin-bottom: 15px;">
+        <li><strong>Remover espaços e quebras de linha</strong> - Reduz o tamanho do arquivo</li>
+        <li><strong>Remover comentários</strong> - Informações não necessárias em produção</li>
+        <li><strong>Combinar arquivos</strong> - Reduz o número de requisições HTTP</li>
+        <li><strong>Ofuscar variáveis</strong> (JS) - Renomeia variáveis longas para letras curtas</li>
+      </ul>
+      <p>
+        Nesta prática, usamos <strong>clean-css</strong> para CSS e <strong>terser</strong> para JavaScript,
+        ferramentas padrão da indústria.
+      </p>
+    </section>
+
+    <section class="content-section">
+      <h2>🔧 Como foi feito</h2>
+      <p>
+        Execute o comando abaixo para ver o processo de minificação em ação:
+      </p>
+      <pre style="background: #f5f5f5; padding: 15px; border-radius: 6px; overflow-x: auto;"><code>npm run build:pratica2</code></pre>
+      <p style="margin-top: 15px;">
+        Veja no README desta prática os números exatos de redução de tamanho obtidos.
+      </p>
+    </section>
+
+    <button id="reset-btn">🔄 Resetar Tudo</button>
+  </div>
+
+  <!-- Referencia apenas o arquivo minificado da pasta dist/ -->
+  <script src="dist/app.min.js"></script>
+</body>
+</html>
