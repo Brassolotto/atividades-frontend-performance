@@ -185,7 +185,7 @@ O repositório está configurado para ser publicado via **GitHub Pages**.
 4. Selecione **Folder:** `/ (root)`
 5. Salve
 
-**URL do GitHub Pages:** `https://[seu-usuario].github.io/atividades-frontend-performance/`
+**URL do GitHub Pages:** `https://Brassolotto.github.io/atividades-frontend-performance/`
 
 ---
 
@@ -274,6 +274,6 @@ Este projeto é fornecido como material educacional.
 
 ---
 
-**Desenvolvido por:** Seu Nome  
+**Desenvolvido por:** Ricardo Brassolotto
 **Data:** Agosto de 2026  
 **Status:** ✅ Completo e testado
